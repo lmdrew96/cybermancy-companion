@@ -21,7 +21,7 @@ export default function NarrativePanel({
       <p className="text-xs font-semibold uppercase tracking-wide text-accent-alt">
         Chapter {current.id} of 6
       </p>
-      <h2 className="mt-0.5 text-xl font-bold text-foreground">
+      <h2 className="font-display mt-0.5 text-xl font-semibold tracking-wide text-foreground">
         {current.title}
       </h2>
       <p className="mt-2 text-sm italic text-foreground-muted">

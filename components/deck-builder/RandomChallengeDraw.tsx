@@ -45,7 +45,9 @@ export default function RandomChallengeDraw() {
   return (
     <Card className="border-accent/50">
       <p className="text-sm font-semibold text-accent-alt">You drew</p>
-      <p className="mt-1 text-2xl font-bold text-foreground">{drawn.card}</p>
+      <p className="font-display mt-1 text-2xl font-semibold tracking-wide text-foreground">
+        {drawn.card}
+      </p>
       <p className="mt-1 text-sm text-foreground-muted">
         Shuffle in: <span className="text-foreground">{drawn.adds}</span>
       </p>

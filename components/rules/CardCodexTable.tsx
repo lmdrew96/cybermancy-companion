@@ -6,7 +6,7 @@ export default function CardCodexTable() {
       {CARD_CODEX.map((group) => (
         <div key={group.id} className="flex flex-col gap-2">
           <div className="flex items-center gap-2">
-            <h3 className="text-lg font-semibold text-foreground">
+            <h3 className="font-display text-lg font-semibold tracking-wide text-foreground">
               {group.title}
             </h3>
             <span className="rounded-full border border-border px-2 py-0.5 text-xs text-foreground-muted">

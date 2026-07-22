@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Table-side companion for MATR1X 0VERL0AD: CYBERMANCY — royal health/firewall tracker, campaign progress, deck-build guides, and rules reference.",
     start_url: "/",
     display: "standalone",
-    background_color: "#1e1830",
-    theme_color: "#1e1830",
+    background_color: "#112250",
+    theme_color: "#112250",
     orientation: "portrait",
     icons: [
       {

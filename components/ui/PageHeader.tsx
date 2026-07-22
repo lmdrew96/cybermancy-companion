@@ -7,7 +7,7 @@ export default function PageHeader({
 }) {
   return (
     <header className="px-4 pt-6 pb-4">
-      <h1 className="text-2xl font-bold tracking-tight text-foreground">
+      <h1 className="font-display text-2xl font-semibold tracking-wide text-foreground">
         {title}
       </h1>
       {description ? (

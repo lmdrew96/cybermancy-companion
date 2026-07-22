@@ -27,7 +27,7 @@ export default function ConfirmDialog({
       <div className="w-full max-w-sm rounded-xl border border-border bg-surface p-4">
         <h2
           id="confirm-dialog-title"
-          className="text-lg font-semibold text-foreground"
+          className="font-display text-lg font-semibold tracking-wide text-foreground"
         >
           {title}
         </h2>

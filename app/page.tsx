@@ -31,7 +31,7 @@ export default function Home() {
         <p className="font-mono text-sm tracking-widest text-accent-alt">
           MATR1X 0VERL0AD: CYBERMANCY
         </p>
-        <h1 className="mt-1 text-3xl font-bold tracking-tight text-foreground">
+        <h1 className="font-display mt-1 text-3xl font-semibold tracking-wide text-foreground">
           Companion
         </h1>
         <p className="mt-2 text-base text-foreground-muted">
@@ -43,7 +43,7 @@ export default function Home() {
         {DESTINATIONS.map((dest) => (
           <Link key={dest.href} href={dest.href}>
             <Card className="transition-colors hover:border-accent">
-              <p className="text-lg font-semibold text-foreground">
+              <p className="font-display text-lg font-semibold tracking-wide text-foreground">
                 {dest.title}
               </p>
               <p className="mt-1 text-sm text-foreground-muted">

@@ -8,7 +8,7 @@ export default function HealthBadge({ royal }: { royal: Royal }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
       <span
-        className={`text-2xl font-bold ${maxed ? "text-danger" : "text-foreground"}`}
+        className={`font-mono text-2xl font-bold ${maxed ? "text-danger" : "text-foreground"}`}
       >
         {total}
       </span>

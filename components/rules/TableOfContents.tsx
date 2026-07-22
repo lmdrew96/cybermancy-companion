@@ -8,7 +8,7 @@ export default function TableOfContents() {
       {RULE_SECTIONS.map((section) => (
         <Link key={section.slug} href={`/rules/${section.slug}`}>
           <Card className="transition-colors hover:border-accent">
-            <p className="text-lg font-semibold text-foreground">
+            <p className="font-display text-lg font-semibold tracking-wide text-foreground">
               {section.title}
             </p>
             <p className="mt-1 text-sm text-foreground-muted">

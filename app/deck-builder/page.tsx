@@ -36,7 +36,7 @@ export default function DeckBuilderPage() {
         {MODES.map((mode) => (
           <Link key={mode.href} href={mode.href}>
             <Card className="transition-colors hover:border-accent">
-              <p className="text-lg font-semibold text-foreground">
+              <p className="font-display text-lg font-semibold tracking-wide text-foreground">
                 {mode.title}
               </p>
               <p className="mt-1 text-sm text-foreground-muted">

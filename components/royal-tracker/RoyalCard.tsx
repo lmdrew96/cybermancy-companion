@@ -24,7 +24,7 @@ export default function RoyalCard({
     <Card className={dead ? "opacity-60" : undefined}>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-lg font-semibold text-foreground">
+          <p className="font-display text-lg font-semibold tracking-wide text-foreground">
             {SUIT_SYMBOL[royal.suit]} {RANK_LABEL[royal.rank]} of{" "}
             {SUIT_LABEL[royal.suit]}
           </p>
