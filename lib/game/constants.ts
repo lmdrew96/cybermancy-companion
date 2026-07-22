@@ -1,4 +1,4 @@
-import type { MatrixZone, RoyalRank, Suit } from "@/lib/game/types";
+import type { MatrixLine, MatrixZone, RoyalRank, Suit } from "@/lib/game/types";
 
 export const SUIT_SYMBOL: Record<Suit, string> = {
   swords: "♠",
@@ -24,10 +24,27 @@ export const SUITS: Suit[] = ["wands", "cups", "swords", "pentacles"];
 export const RANKS: RoyalRank[] = ["page", "queen", "king"];
 
 export const MATRIX_ZONE_LABEL: Record<MatrixZone, string> = {
-  top: "Top",
-  bottom: "Bottom",
-  left: "Left",
-  right: "Right",
+  "TL-top": "TL · Top",
+  "TM-top": "TM · Top",
+  "TR-top": "TR · Top",
+  "TL-left": "TL · Left",
+  "TR-right": "TR · Right",
+  "ML-left": "ML · Left",
+  "MR-right": "MR · Right",
+  "BL-left": "BL · Left",
+  "BR-right": "BR · Right",
+  "BL-bottom": "BL · Bottom",
+  "BM-bottom": "BM · Bottom",
+  "BR-bottom": "BR · Bottom",
+};
+
+export const MATRIX_LINE_LABEL: Record<MatrixLine, string> = {
+  "row-top": "Top row",
+  "row-mid": "Middle row",
+  "row-bottom": "Bottom row",
+  "col-left": "Left column",
+  "col-mid": "Middle column",
+  "col-right": "Right column",
 };
 
 export interface KeypadKey {

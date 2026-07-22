@@ -1,5 +1,6 @@
 import type { Royal, RoyalRank, Suit } from "@/lib/game/types";
-import MatrixGrid from "@/components/royal-tracker/MatrixGrid";
+import { MATRIX_CELLS } from "@/lib/game/types";
+import MatrixCellCard from "@/components/royal-tracker/MatrixCellCard";
 import MatrixZoneSection from "@/components/royal-tracker/MatrixZoneSection";
 
 export default function MatrixBoard({
@@ -7,11 +8,13 @@ export default function MatrixBoard({
   royals,
   royalRank,
   royalSuit,
+  knightSuit,
 }: {
   composedCard: { value: number; suit: Suit | "wild" };
   royals: Royal[];
   royalRank: RoyalRank;
   royalSuit: Suit;
+  knightSuit?: Suit;
 }) {
   const zoneProps = { royals, composedCard, royalRank, royalSuit };
 
@@ -22,32 +25,120 @@ export default function MatrixBoard({
         Tap a pile to place your composed card. Corner piles border 2
         zones — pick whichever side the royal sits on.
       </p>
-      <div className="mt-3 flex flex-col gap-3">
-        <MatrixZoneSection zone="top" orientation="horizontal" {...zoneProps} />
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-stretch">
-          <div className="lg:w-56 lg:shrink-0">
+      <div className="mt-3 overflow-x-auto">
+        <div
+          className="grid min-w-[640px] grid-cols-5 gap-2"
+          style={{
+            gridTemplateAreas: `
+              ".         TL-top    TM-top    TR-top    ."
+              "TL-left   TL        TM        TR        TR-right"
+              "ML-left   ML        center    MR        MR-right"
+              "BL-left   BL        BM        BR        BR-right"
+              ".         BL-bottom BM-bottom BR-bottom ."
+            `,
+          }}
+        >
+          {MATRIX_CELLS.map((cell) => (
+            <div key={cell} style={{ gridArea: cell }}>
+              <MatrixCellCard
+                cell={cell}
+                composedCard={composedCard}
+                knightSuit={knightSuit}
+              />
+            </div>
+          ))}
+          <div
+            aria-hidden="true"
+            style={{ gridArea: "center" }}
+            className="flex items-center justify-center rounded-lg border border-dashed border-border/50 text-sm text-foreground-muted/40"
+          >
+            —
+          </div>
+          <div style={{ gridArea: "TL-top" }}>
             <MatrixZoneSection
-              zone="left"
+              zone="TL-top"
               orientation="vertical"
               {...zoneProps}
             />
           </div>
-          <div className="flex-1">
-            <MatrixGrid composedCard={composedCard} />
-          </div>
-          <div className="lg:w-56 lg:shrink-0">
+          <div style={{ gridArea: "TM-top" }}>
             <MatrixZoneSection
-              zone="right"
+              zone="TM-top"
+              orientation="vertical"
+              {...zoneProps}
+            />
+          </div>
+          <div style={{ gridArea: "TR-top" }}>
+            <MatrixZoneSection
+              zone="TR-top"
+              orientation="vertical"
+              {...zoneProps}
+            />
+          </div>
+          <div style={{ gridArea: "TL-left" }}>
+            <MatrixZoneSection
+              zone="TL-left"
+              orientation="vertical"
+              {...zoneProps}
+            />
+          </div>
+          <div style={{ gridArea: "TR-right" }}>
+            <MatrixZoneSection
+              zone="TR-right"
+              orientation="vertical"
+              {...zoneProps}
+            />
+          </div>
+          <div style={{ gridArea: "ML-left" }}>
+            <MatrixZoneSection
+              zone="ML-left"
+              orientation="vertical"
+              {...zoneProps}
+            />
+          </div>
+          <div style={{ gridArea: "MR-right" }}>
+            <MatrixZoneSection
+              zone="MR-right"
+              orientation="vertical"
+              {...zoneProps}
+            />
+          </div>
+          <div style={{ gridArea: "BL-left" }}>
+            <MatrixZoneSection
+              zone="BL-left"
+              orientation="vertical"
+              {...zoneProps}
+            />
+          </div>
+          <div style={{ gridArea: "BR-right" }}>
+            <MatrixZoneSection
+              zone="BR-right"
+              orientation="vertical"
+              {...zoneProps}
+            />
+          </div>
+          <div style={{ gridArea: "BL-bottom" }}>
+            <MatrixZoneSection
+              zone="BL-bottom"
+              orientation="vertical"
+              {...zoneProps}
+            />
+          </div>
+          <div style={{ gridArea: "BM-bottom" }}>
+            <MatrixZoneSection
+              zone="BM-bottom"
+              orientation="vertical"
+              {...zoneProps}
+            />
+          </div>
+          <div style={{ gridArea: "BR-bottom" }}>
+            <MatrixZoneSection
+              zone="BR-bottom"
               orientation="vertical"
               {...zoneProps}
             />
           </div>
         </div>
-        <MatrixZoneSection
-          zone="bottom"
-          orientation="horizontal"
-          {...zoneProps}
-        />
       </div>
     </div>
   );

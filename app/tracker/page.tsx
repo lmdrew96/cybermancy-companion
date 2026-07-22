@@ -6,6 +6,8 @@ import Card from "@/components/ui/Card";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import CardComposer from "@/components/royal-tracker/CardComposer";
 import RoyalComposer from "@/components/royal-tracker/RoyalComposer";
+import KnightComposer from "@/components/royal-tracker/KnightComposer";
+import MajorArcanaPanel from "@/components/royal-tracker/MajorArcanaPanel";
 import MatrixBoard from "@/components/royal-tracker/MatrixBoard";
 import ResumeBanner from "@/components/royal-tracker/ResumeBanner";
 import { useTrackerStore } from "@/lib/store/useTrackerStore";
@@ -45,6 +47,7 @@ export default function TrackerPage() {
   const [composedSuit, setComposedSuit] = useState<Suit | "wild">("wands");
   const [royalRank, setRoyalRank] = useState<RoyalRank>("page");
   const [royalSuit, setRoyalSuit] = useState<Suit>("wands");
+  const [knightSuit, setKnightSuit] = useState<Suit>("wands");
 
   if (!hydrated) {
     return (
@@ -119,6 +122,12 @@ export default function TrackerPage() {
             onChangeRank={setRoyalRank}
             onChangeSuit={setRoyalSuit}
           />
+          {mode === "advanced" ? (
+            <>
+              <KnightComposer suit={knightSuit} onChangeSuit={setKnightSuit} />
+              <MajorArcanaPanel royals={royals} />
+            </>
+          ) : null}
         </div>
 
         <div className="flex flex-1 flex-col gap-4">
@@ -127,6 +136,7 @@ export default function TrackerPage() {
             royals={royals}
             royalRank={royalRank}
             royalSuit={royalSuit}
+            knightSuit={mode === "advanced" ? knightSuit : undefined}
           />
           <button
             type="button"

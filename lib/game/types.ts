@@ -26,10 +26,24 @@ export const MATRIX_CELLS = [
 ] as const;
 export type MatrixCellKey = (typeof MATRIX_CELLS)[number];
 
-// Royals sit in one of 4 zones bordering the matrix, not a specific cell.
-// Corner stacks (TL/TR/BL/BR) border 2 zones (their row's + their column's);
-// edge-middle stacks (TM/BM/ML/MR) border exactly 1.
-export const MATRIX_ZONES = ["top", "bottom", "left", "right"] as const;
+// Royals sit adjacent to a specific matrix cell, on one of that cell's
+// exposed edges. Corner cells (TL/TR/BL/BR) have 2 exposed edges each;
+// edge-middle cells (TM/BM/ML/MR) have exactly 1. That's 4×2 + 4×1 = 12
+// distinct zones, named `${cell}-${side}`.
+export const MATRIX_ZONES = [
+  "TL-top",
+  "TM-top",
+  "TR-top",
+  "TL-left",
+  "TR-right",
+  "ML-left",
+  "MR-right",
+  "BL-left",
+  "BR-right",
+  "BL-bottom",
+  "BM-bottom",
+  "BR-bottom",
+] as const;
 export type MatrixZone = (typeof MATRIX_ZONES)[number];
 
 export interface Royal {
@@ -46,6 +60,32 @@ export interface PlacedCard {
   value: number;
   suit: Suit | "wild";
 }
+
+export interface MatrixCellState {
+  cards: PlacedCard[];
+  blockedBy: Suit | null;
+}
+
+// The 3x3 matrix's rows/columns, skipping the always-empty center. Mid
+// row/column only have 2 real cells since the center has no card.
+export const MATRIX_LINES = [
+  "row-top",
+  "row-mid",
+  "row-bottom",
+  "col-left",
+  "col-mid",
+  "col-right",
+] as const;
+export type MatrixLine = (typeof MATRIX_LINES)[number];
+
+export const MATRIX_LINE_CELLS: Record<MatrixLine, MatrixCellKey[]> = {
+  "row-top": ["TL", "TM", "TR"],
+  "row-mid": ["ML", "MR"],
+  "row-bottom": ["BL", "BM", "BR"],
+  "col-left": ["TL", "ML", "BL"],
+  "col-mid": ["TM", "BM"],
+  "col-right": ["TR", "MR", "BR"],
+};
 
 export interface OverloadCheckInput {
   royal: Royal;
