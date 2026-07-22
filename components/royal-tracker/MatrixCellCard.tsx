@@ -26,7 +26,7 @@ export default function MatrixCellCard({
   }`;
 
   return (
-    <div className="flex flex-col gap-1.5 rounded-lg border border-border bg-surface p-2 text-center">
+    <div className="flex h-full min-h-[8rem] flex-col gap-1.5 rounded-lg border border-border bg-surface p-2 text-center">
       {blockedBy ? (
         <button
           type="button"

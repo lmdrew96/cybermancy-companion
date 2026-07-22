@@ -39,7 +39,7 @@ export default function MatrixBoard({
           }}
         >
           {MATRIX_CELLS.map((cell) => (
-            <div key={cell} style={{ gridArea: cell }}>
+            <div key={cell} className="h-full" style={{ gridArea: cell }}>
               <MatrixCellCard
                 cell={cell}
                 composedCard={composedCard}
@@ -54,84 +54,84 @@ export default function MatrixBoard({
           >
             —
           </div>
-          <div style={{ gridArea: "TL-top" }}>
+          <div className="h-full" style={{ gridArea: "TL-top" }}>
             <MatrixZoneSection
               zone="TL-top"
               orientation="vertical"
               {...zoneProps}
             />
           </div>
-          <div style={{ gridArea: "TM-top" }}>
+          <div className="h-full" style={{ gridArea: "TM-top" }}>
             <MatrixZoneSection
               zone="TM-top"
               orientation="vertical"
               {...zoneProps}
             />
           </div>
-          <div style={{ gridArea: "TR-top" }}>
+          <div className="h-full" style={{ gridArea: "TR-top" }}>
             <MatrixZoneSection
               zone="TR-top"
               orientation="vertical"
               {...zoneProps}
             />
           </div>
-          <div style={{ gridArea: "TL-left" }}>
+          <div className="h-full" style={{ gridArea: "TL-left" }}>
             <MatrixZoneSection
               zone="TL-left"
               orientation="vertical"
               {...zoneProps}
             />
           </div>
-          <div style={{ gridArea: "TR-right" }}>
+          <div className="h-full" style={{ gridArea: "TR-right" }}>
             <MatrixZoneSection
               zone="TR-right"
               orientation="vertical"
               {...zoneProps}
             />
           </div>
-          <div style={{ gridArea: "ML-left" }}>
+          <div className="h-full" style={{ gridArea: "ML-left" }}>
             <MatrixZoneSection
               zone="ML-left"
               orientation="vertical"
               {...zoneProps}
             />
           </div>
-          <div style={{ gridArea: "MR-right" }}>
+          <div className="h-full" style={{ gridArea: "MR-right" }}>
             <MatrixZoneSection
               zone="MR-right"
               orientation="vertical"
               {...zoneProps}
             />
           </div>
-          <div style={{ gridArea: "BL-left" }}>
+          <div className="h-full" style={{ gridArea: "BL-left" }}>
             <MatrixZoneSection
               zone="BL-left"
               orientation="vertical"
               {...zoneProps}
             />
           </div>
-          <div style={{ gridArea: "BR-right" }}>
+          <div className="h-full" style={{ gridArea: "BR-right" }}>
             <MatrixZoneSection
               zone="BR-right"
               orientation="vertical"
               {...zoneProps}
             />
           </div>
-          <div style={{ gridArea: "BL-bottom" }}>
+          <div className="h-full" style={{ gridArea: "BL-bottom" }}>
             <MatrixZoneSection
               zone="BL-bottom"
               orientation="vertical"
               {...zoneProps}
             />
           </div>
-          <div style={{ gridArea: "BM-bottom" }}>
+          <div className="h-full" style={{ gridArea: "BM-bottom" }}>
             <MatrixZoneSection
               zone="BM-bottom"
               orientation="vertical"
               {...zoneProps}
             />
           </div>
-          <div style={{ gridArea: "BR-bottom" }}>
+          <div className="h-full" style={{ gridArea: "BR-bottom" }}>
             <MatrixZoneSection
               zone="BR-bottom"
               orientation="vertical"
