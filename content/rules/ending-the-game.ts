@@ -32,7 +32,7 @@ export const endingTheGameSection: RuleSection = {
     },
     {
       type: "flavor",
-      text: "If the ICE doesn't kill you then the royals' private security will definitely track you down and burn your entire apartment complex to the ground.",
+      text: "If the Firewall doesn't kill you then the royals' private security will definitely track you down and burn your entire apartment complex to the ground.",
     },
     {
       type: "flavor",

@@ -7,7 +7,7 @@ export const CHAPTERS: ChapterDefinition[] = [
     unlockCardName: "Strength",
     ruleSummary: "Strength: a wild-suit program worth 11.",
     narrativeText:
-      "Hello hacker. We all know you did well in Pacifica Prime, but the world isn't in any big hurry to change for the better. Plenty of super rich scions and underworld gangs have sprung up to fill the local power vacuum. There's still a lot of credits out there hiding behind lethal ICE and scared billionaires. Don't get me wrong, everyone else in the anarcho syndicalist hacker collective is impressed with your skills. But a utopia ain't no end goal, it's a process. So get hacking. We'll talk again soon.",
+      "Hello hacker. We all know you did well in Pacifica Prime, but the world isn't in any big hurry to change for the better. Plenty of super rich scions and underworld gangs have sprung up to fill the local power vacuum. There's still a lot of credits out there hiding behind lethal Firewall and scared billionaires. Don't get me wrong, everyone else in the anarcho syndicalist hacker collective is impressed with your skills. But a utopia ain't no end goal, it's a process. So get hacking. We'll talk again soon.",
     deckAddInstructions: [
       "Shuffle all 4 Knights into your deck.",
     ],
@@ -19,7 +19,7 @@ export const CHAPTERS: ChapterDefinition[] = [
     unlockCardName: "The Hanged Man",
     ruleSummary: "The Hanged Man: a wild-suit program worth 12.",
     narrativeText:
-      "We are working on a solution to this KNIGHT problem. There are rumours going around the collective that the haunts are based on hacker tech. Someone leaked the code that lets us go toe-to-toe with that thick corporate ICE. Not that it matters, a few more runs and there won't be anyone left in Pacifica Prime hoarding more than their fair share. Keep up the good work, hacker.",
+      "We are working on a solution to this KNIGHT problem. There are rumours going around the collective that the haunts are based on hacker tech. Someone leaked the code that lets us go toe-to-toe with that thick corporate Firewall. Not that it matters, a few more runs and there won't be anyone left in Pacifica Prime hoarding more than their fair share. Keep up the good work, hacker.",
     deckAddInstructions: [
       "Shuffle in Strength [11t] — your reward for winning Chapter 1.",
       "Shuffle in Death [13t].",
