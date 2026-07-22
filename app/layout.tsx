@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, IBM_Plex_Mono, Manrope } from "next/font/google";
+import { IBM_Plex_Mono, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import NavBar from "@/components/layout/NavBar";
 import ReducedMotionSync from "@/components/layout/ReducedMotionSync";
 import OfflineBanner from "@/components/layout/OfflineBanner";
@@ -17,9 +18,9 @@ const plexMono = IBM_Plex_Mono({
   weight: ["400", "500", "600"],
 });
 
-const cinzel = Cinzel({
-  variable: "--font-cinzel",
-  subsets: ["latin"],
+const hacked = localFont({
+  src: "../assets/Hacked-KerX.ttf",
+  variable: "--font-hacked",
 });
 
 export const metadata: Metadata = {
@@ -49,7 +50,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${plexMono.variable} ${cinzel.variable} h-full antialiased`}
+      className={`${manrope.variable} ${plexMono.variable} ${hacked.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <ReducedMotionSync />
